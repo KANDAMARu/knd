@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理者画面 - チェックリストアプリ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body onload="initAdminPage()">
+
+<header>
+  <h1>チェックリストアプリ - 管理者</h1>
+</header>
+
+<div class="container">
+
+  <!-- 検索 -->
+  <input type="text" id="adminSearchInput" placeholder="キーワード検索" oninput="renderAdminTasks()">
+
+  <!-- タスクフォーム（ポップアップ） -->
+  <div id="taskPopup" class="popup">
+    <h3>進捗編集・追加</h3>
+    <input type="hidden" id="taskId">
+    <label>進捗名: <input type="text" id="taskName"></label>
+    <label>達成条件: <input type="text" id="taskCondition"></label>
+    <label>カテゴリ:
+      <select id="taskCategory">
+        <option>はじめに</option>
+        <option>ワールドの探検</option>
+        <option>採掘</option>
+        <option>農業と畜産</option>
+        <option>料理の功績</option>
+        <option>建築と装飾</option>
+        <option>村と略奪者</option>
+        <option>魔法みたい</option>
+        <option>レッドストーン</option>
+        <option>アクアティック</option>
+        <option>動物学</option>
+        <option>戦闘準備</option>
+        <option>戦闘</option>
+        <option>ネザー</option>
+        <option>ジ・エンド</option>
+      </select>
+    </label>
+    <label>ゲーマースコア: <input type="number" id="taskScore"></label>
+    <label>報酬: <input type="text" id="taskReward"></label>
+    <label>レア: <input type="checkbox" id="taskRare"></label>
+    <label>全体進捗率: <input type="number" id="taskProgressRate"></label>
+    <label>ヒント: <input type="text" id="taskHint"></label>
+    <button onclick="saveTask()">保存</button>
+    <button onclick="closePopup()">閉じる</button>
+  </div>
+
+  <button onclick="openPopup()">新規追加</button>
+
+  <!-- バックアップ / 復元 -->
+  <div class="backup-section">
+    <button onclick="exportTasks()">バックアップ</button>
+    <input type="file" id="importFile" accept=".json">
+    <button onclick="importTasks()">復元</button>
+  </div>
+
+  <!-- タスク一覧 -->
+  <div id="adminTaskList" class="task-list"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

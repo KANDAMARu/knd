@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>チェックリストアプリ - ユーザー画面</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body onload="initUserPage()">
+
+<header>
+  <h1>チェックリストアプリ - ユーザー</h1>
+</header>
+
+<div class="container">
+
+  <div id="userSummary" class="summary">達成した進捗: 0 / 0 | 合計ゲーマースコア: 0</div>
+
+  <!-- 検索 -->
+  <input type="text" id="searchInput" placeholder="キーワード検索" oninput="renderUserTasks()">
+
+  <!-- 並び替え -->
+  <label>並び替え：
+    <select id="sortSelect" onchange="renderUserTasks()">
+      <option value="category">カテゴリ順</option>
+      <option value="name">五十音順</option>
+      <option value="scoreHigh">スコア↑</option>
+      <option value="scoreLow">スコア↓</option>
+      <option value="progressHigh">全体進捗↑</option>
+      <option value="progressLow">全体進捗↓</option>
+    </select>
+  </label>
+
+  <!-- 未達成のみ表示 -->
+  <label>
+    <input type="checkbox" id="showUncompletedOnly" onchange="renderUserTasks()">
+    未達成だけ表示
+  </label>
+
+  <!-- アコーディオン操作 -->
+  <button onclick="toggleAllAccordions(true)">すべて開く</button>
+  <button onclick="toggleAllAccordions(false)">すべて閉じる</button>
+
+  <div id="userTaskList"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
